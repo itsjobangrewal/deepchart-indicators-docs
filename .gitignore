@@ -1,0 +1,11 @@
+# Strictly documentation-only repository: block source code and binaries
+*.cs
+*.dll
+*.pdb
+*.exe
+*.csproj
+*.sln
+bin/
+obj/
+.vs/
+*.user
