@@ -1,20 +1,20 @@
 # Deepchart Indicator Architecture
 
-Both indicators are built against the **Volumetrica Deepchart Indicators API** ([`VolumetricaTrading/deepchart-indicators-api`](https://github.com/VolumetricaTrading/deepchart-indicators-api)) targeting `.NET 10` and referencing `VolSysAPI` and `VolumetricaCore`.
+Both CVD indicator versions are built against the **Volumetrica Deepchart Indicators API** ([`VolumetricaTrading/deepchart-indicators-api`](https://github.com/VolumetricaTrading/deepchart-indicators-api)) targeting `.NET 10` and referencing `VolSysAPI` and `VolumetricaCore`.
 
 ## Design Principles
 
 1. **Non-Intrusive Chart Scaling**
    - Overlay visuals do not pollute the main price axis.
-   - `HTF Power of Three (PO3)` uses a pure-overlay model with zero `ChartSeriesDefinition` declarations so main-chart auto-scaling remains exact.
-   - `CVD Prototype Fixed` supports running directly on `PriceChart` (zero `OnTick` overhead), in a dedicated `CvdSubchart`, or in `Both` modes.
+   - **CVD Prototype (v1)** uses a pure-overlay architecture on either `PriceChart` or `CvdSubchart`.
+   - **CVD Prototype Fixed (v2)** adds a `Both` mode and disables `OnTick` when running in `PriceChart` mode for zero per-tick overhead.
 
 2. **Lifecycle & Performance Discipline**
    - Follows the Deepchart `Indicator` lifecycle (`Register`, `OnSet`, `OnOpen`, `OnClose`, `OnEnd`, `OnTick`) from [`VolumetricaTrading/deepchart-indicators-api`](https://github.com/VolumetricaTrading/deepchart-indicators-api).
-   - Session-isolated state and bounded history retention (`MaxSessions`) prevent unbounded memory growth and keep panning/scrolling responsive.
+   - **CVD Prototype Fixed (v2)** adds session-isolated CVD tracking, cooldowns, and zone deduplication.
 
 3. **Non-Repainting Signals**
-   - Swing pivots and setup evaluations are anchored to closed/confirmed bar boundaries rather than speculative intrabar spikes.
+   - Divergence and swing-pivot evaluations (`BearishExhaustion`, `BearishAbsorption`, `BullishExhaustion`, `BullishAbsorption`) are anchored to confirmed bar boundaries rather than speculative intrabar spikes.
 
 ## References
 
