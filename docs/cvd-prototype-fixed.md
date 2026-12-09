@@ -1,27 +1,25 @@
-# CVD Prototype Fixed
+# CVD Prototype (Multi-Swing & Subchart Edition) V2.0
 
-**Tags:** `CVD`, `Prototype`, `Absorption`, `Exhaustion`, `Trapped Traders`, `A+ Setup`, `Order Flow`  
-**Marketplace:** [Deepcharts Marketplace — `immortaltrades`](https://my.deepcharts.com/checkout/marketplace/immortaltrades)  
+**Marketplace:** [CVD Prototype (Multi-Swing & Subchart Edition) V2.0](https://my.deepcharts.com/checkout/marketplace/package/814) (`immortaltrades`, Free for the community)  
 **SDK Reference:** [`VolumetricaTrading/deepchart-indicators-api`](https://github.com/VolumetricaTrading/deepchart-indicators-api)
 
 ## Overview
 
-**CVD Prototype Fixed** is a high-speed institutional order-flow and Cumulative Volume Delta (CVD) divergence indicator for Volumetrica Deepchart. It combines price-vs-CVD divergence detection, Commitment of Traders (COT) extreme delta trapped-trader identification, multi-factor setup scoring, and absorption defense rays.
+**CVD Prototype (Multi-Swing & Subchart Edition) V2.0** (internally `CVD Prototype Fixed`) is built for active order-flow traders who want full control over signal precision and multi-pane plotting. It scans up to 32 recent swing pivots within each isolated trading session and supports plotting on the Price Chart, protected CVD Subchart (with optional live CVD line), or Both.
 
 ## Key Capabilities
 
-- **Flexible Panel Modes (`TargetPanelEnum`):**
-  - `PriceChart` — High-speed price-chart overlay with zero per-tick overhead (`OnTick` disabled when not plotting live subchart CVD).
-  - `CvdSubchart` — Dedicated protected CVD subchart mode.
-  - `Both` — Combined price-chart signals and live CVD subchart plotting.
-- **Session-Isolated CVD & Non-Repainting Pivots:**
-  - Tracks CVD within isolated trading sessions and identifies asymmetric, non-repainting swing pivots.
-- **COT Extreme Delta Trapped Traders (`CotPolarityEnum`):**
-  - Configurable polarity modes:
-    - `StandardExtreme` (`CotLow <= -Min` / `CotHigh >= +Min`)
-    - `DeepStatsReverse` (`CotHigh <= -Min` / `CotLow >= +Min`)
-    - `EitherExtremeAbs` (`|COT| >= Min`)
-- **Multi-Factor Setup Quality Scoring Engine:**
-  - Classifies setups into `A+`, `A`, and `B` tiers with built-in cooldown and zone deduplication to filter noisy signals.
-- **Institutional Absorption Defense Rays (`DefenseBreakModeEnum`):**
-  - Projects defense rays from absorption zones with retroactive and live invalidation modes (`BarClose` or `WickHighLow`).
+- **Multi-Pane Plotting (`TargetPanelEnum`):**
+  - `PriceChart` — Zero per-tick overhead (`OnTick` disabled unless plotting live subchart CVD).
+  - `CvdSubchart` — Protected CVD subchart mode with optional live CVD line.
+  - `Both` — Simultaneous price-chart signals and live CVD subchart plotting.
+- **Multi-Swing Session-Isolated Scanning:**
+  - Scans up to 32 recent asymmetric, non-repainting swing pivots within each isolated trading session.
+- **Setup Scoring & Intrabar Delta-Rejection:**
+  - Scores `[A+]` / `[A]` / `B` setups with COT Trapped Traders (`⚡TRAP`), intrabar delta-rejection checks, signal cooldowns, and active-zone deduplication.
+- **Configurable COT Polarity (`CotPolarityEnum`):**
+  - `StandardExtreme` (`CotLow <= -Min` / `CotHigh >= +Min`)
+  - `DeepStatsReverse` (`CotHigh <= -Min` / `CotLow >= +Min`)
+  - `EitherExtremeAbs` (`|COT| >= Min`)
+- **Defense-Ray Invalidation (`DefenseBreakModeEnum`) & Live Alerts:**
+  - Retroactive and live absorption defense-ray invalidation via `BarClose` or `WickHighLow`, plus live alerts.

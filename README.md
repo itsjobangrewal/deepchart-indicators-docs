@@ -1,6 +1,6 @@
 # Deepchart Indicators — Documentation
 
-Public architecture and feature documentation for two versions of a custom institutional order-flow CVD indicator built for **Volumetrica Deepchart**.
+Public architecture and feature documentation for two custom institutional order-flow CVD indicators built for **Volumetrica Deepchart**.
 
 > **Note:** This repository contains **documentation and architecture notes only**. Proprietary indicator source code (`.cs`) and compiled assemblies (`.dll`) are not published here.
 >
@@ -11,10 +11,10 @@ Public architecture and feature documentation for two versions of a custom insti
 
 ## Indicators (2 Versions)
 
-| Version | Indicator | Summary | Documentation |
+| Version | Marketplace Name | Summary | Documentation |
 | :--- | :--- | :--- | :--- |
-| **v1** | **CVD Prototype (Advanced Order Flow)** | Pure-overlay CVD divergence (Exhaustion & Absorption), COT Extreme Delta trapped traders, A+/A/B setup quality scoring, and absorption defense rays across `PriceChart` and `CvdSubchart` modes. | [docs/cvd-prototype.md](./docs/cvd-prototype.md) |
-| **v2** | **CVD Prototype Fixed** | High-speed price-chart overlay with optional protected CVD subchart (`PriceChart`, `CvdSubchart`, `Both`), zero per-tick overhead in `PriceChart` mode, session-isolated CVD tracking, configurable COT polarity, cooldown/zone deduplication, and retroactive/live defense ray invalidation. | [docs/cvd-prototype-fixed.md](./docs/cvd-prototype-fixed.md) |
+| **V1.0** | **[CVD Prototype (Advanced Order Flow) V1.0](https://my.deepcharts.com/checkout/marketplace/package/788)** | Pure price-chart overlay without scale clutter: tracks CVD swings for regular exhaustion & hidden absorption divergences, scores `[A+]`/`[A]` setups with COT trapped traders (`⚡TRAP`), and plots Absorption Defense Rays with lightweight close-bar execution. | [docs/cvd-prototype.md](./docs/cvd-prototype.md) |
+| **V2.0** | **[CVD Prototype (Multi-Swing & Subchart Edition) V2.0](https://my.deepcharts.com/checkout/marketplace/package/814)** | Multi-pane edition (`PriceChart`, protected `CvdSubchart`, or `Both`): scans up to 32 recent swing pivots per isolated session, adds intrabar delta-rejection checks, configurable COT polarity, bar-close or wick defense-ray invalidation, signal cooldowns, and active-zone deduplication. | [docs/cvd-prototype-fixed.md](./docs/cvd-prototype-fixed.md) |
 
 ---
 
