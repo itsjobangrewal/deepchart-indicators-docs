@@ -23,3 +23,15 @@ Public architecture and feature documentation for two custom institutional order
 Both versions target **.NET 10** using the official Volumetrica Deepchart indicator contracts (`VolSysAPI`, `VolumetricaAPI.Chart`, `VolumetricaCore`) documented in [`VolumetricaTrading/deepchart-indicators-api`](https://github.com/VolumetricaTrading/deepchart-indicators-api).
 
 See [docs/architecture.md](./docs/architecture.md) for how they integrate with the Deepchart indicator lifecycle, panel scaling, and realtime execution model.
+
+---
+
+## Questions & Feedback
+
+- **Try the indicators:** [Deepcharts Marketplace — `immortaltrades`](https://my.deepcharts.com/checkout/marketplace/immortaltrades)
+- **Docs unclear or a feature request?** [Open an issue](https://github.com/itsjobangrewal/deepchart-indicators-docs/issues) — setup questions and documentation fixes are welcome.
+- If these docs help your order-flow workflow, a star helps other Deepchart users find them.
+
+## License
+
+Documentation in this repository is available under the [MIT License](LICENSE). The indicator software itself is distributed through the Deepcharts Marketplace.
